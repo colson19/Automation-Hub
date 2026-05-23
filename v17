@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Automation Hub — v17</title>
+<style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--border:#2a2f3a;--text:#e7ebf3;--muted:#9aa3b2;--accent:#7c9cff;--good:#5cd6a6;--warn:#f3c969}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.nav{background:var(--surface);border-right:1px solid var(--border);padding:20px 12px}
+.brand{font-weight:700;font-size:16px;padding:8px 10px;margin-bottom:16px}
+.nav button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--muted);padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px;margin-bottom:2px}
+.nav button.active,.nav button:hover{background:var(--surface-2);color:var(--text)}
+.main{padding:24px 28px;max-width:1200px}
+h1{margin:0 0 4px;font-size:22px}
+.sub{color:var(--muted);margin-bottom:20px;font-size:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}
+.toggle{margin-left:auto;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;cursor:pointer;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px}
+.stat .n{font-size:22px;font-weight:700}
+.stat .l{color:var(--muted);font-size:12px;margin-top:4px}
+.cust{display:grid;grid-template-columns:260px 1fr;gap:16px}
+.clist{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px}
+.citem{padding:10px 12px;border-radius:10px;cursor:pointer}
+.citem:hover,.citem.sel{background:var(--surface-2)}
+.citem .n{font-weight:600}
+.citem .s{color:var(--muted);font-size:12px;margin-top:2px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;background:var(--surface-2);border:1px solid var(--border);color:var(--muted);margin-right:6px}
+.pill.good{color:var(--good)}
+.pill.warn{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
+.composer{display:flex;gap:8px;align-items:flex-end}
+.composer textarea{flex:1;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;color:var(--text);padding:10px 14px;font-size:15px;resize:none;min-height:42px;font-family:inherit}
+.composer button{background:var(--accent);border:0;color:#0b1020;font-weight:600;padding:10px 16px;border-radius:12px;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:12px;cursor:pointer}
+.hide{display:none}
+.tl{border-left:2px solid var(--border);margin-left:6px;padding-left:14px}
+.tl .e{margin-bottom:10px}
+.tl .e .t{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="nav">
+    <div class="brand">Automation Hub</div>
+    <button class="active" data-p="customer">Customer View</button>
+    <button data-p="demo">Demo Dashboard</button>
+    <button data-p="setup">Guided Setup</button>
+    <button data-p="connections">Connections</button>
+    <button data-p="review">Review Queue</button>
+    <button data-p="howto">How to Use It</button>
+  </aside>
+  <main class="main">
+    <section id="p-customer">
+      <div class="row">
+        <div>
+          <h1>Customer View</h1>
+          <div class="sub">Real customer workflow and automation status.</div>
+        </div>
+        <button class="toggle" id="dt">Show demo widgets</button>
+      </div>
+      <div id="dw" class="card hide">
+        <div class="grid">
+          <div class="stat"><div class="n">12</div><div class="l">Runs today</div></div>
+          <div class="stat"><div class="n">3</div><div class="l">Needs review</div></div>
+          <div class="stat"><div class="n">2</div><div class="l">Connected</div></div>
+          <div class="stat"><div class="n">98%</div><div class="l">Protected</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="composer">
+          <textarea id="ai" placeholder="Ask about a customer or next step"></textarea>
+          <button>Send</button>
+        </div>
+        <div class="chips">
+          <span class="chip">Who needs review today?</span>
+          <span class="chip">Show approved quotes</span>
+          <span class="chip">Open Sam Dangremond</span>
+        </div>
+      </div>
+      <div class="cust">
+        <div class="clist" id="cl"></div>
+        <div class="panel" id="cd"></div>
+      </div>
+    </section>
+    <section id="p-demo" class="hide">
+      <h1>Demo Dashboard</h1>
+      <div class="sub">Sample metrics. Not real data.</div>
+      <div class="card">
+        <div class="grid">
+          <div class="stat"><div class="n">12</div><div class="l">Runs today</div></div>
+          <div class="stat"><div class="n">3</div><div class="l">Needs review</div></div>
+          <div class="stat"><div class="n">2</div><div class="l">Connected</div></div>
+          <div class="stat"><div class="n">98%</div><div class="l">Protected</div></div>
+        </div>
+      </div>
+    </section>
+    <section id="p-setup" class="hide">
+      <h1>Guided Setup</h1>
+      <div class="sub">Connect Housecall Pro.</div>
+      <div class="card">
+        <ol>
+          >Sign in to Housecall Pro as Admin.</li>
+          >My Apps → Go to App Store.</li>
+          >Open the API app, generate a key, paste it here.</li>
+          >Open the Webhooks app, paste the URL, save.</li>
+          >Copy the signing secret, paste it here.</li>
+          >Click Verify.</li>
+        </ol>
+      </div>
+    </section>
+    <section id="p-connections" class="hide">
+      <h1>Connections</h1>
+      <div class="card"><b>Housecall Pro</b> <span class="pill good">Connected</span></div>
+      <div class="card"><b>Webhooks</b> <span class="pill good">Healthy</span></div>
+    </section>
+    <section id="p-review" class="hide">
+      <h1>Review Queue</h1>
+      <div class="card"><b>John Vollmar</b> — protected manual edit conflict <span class="pill warn">Needs review</span></div>
+      <div class="card"><b>Sam Dangremond</b> — weak price book match <span class="pill warn">Needs review</span></div>
+    </section>
+    <section id="p-howto" class="hide">
+      <h1>How to Use It</h1>
+      <div class="card">
+        <p><b>Customer View</b> — your real customers and automation status.</p>
+        <p><b>Demo Dashboard</b> — sample data for training.</p>
+        <p><b>Guided Setup</b> — connect Housecall step by step.</p>
+        <p><b>Connections</b> — see what is connected.</p>
+        <p><b>Review Queue</b> — quotes needing a human decision.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const customers=[
+  {id:1,n:"Sam Dangremond",s:"Quote sent — awaiting approval",pill:"warn",tl:[["Quote ready","Mon 9:12 AM"],["Quote sent","Mon 10:04 AM"],["Quote updated","Tue 8:42 AM"]]},
+  {id:2,n:"John Vollmar",s:"Paused for review",pill:"warn",tl:[["Quote ready","Mon 11:20 AM"],["Review needed","Mon 11:22 AM"]]},
+  {id:3,n:"Becky Adams",s:"Quote approved — contract ready",pill:"good",tl:[["Quote sent","Fri 2:10 PM"],["Quote approved","Mon 8:01 AM"],["Agreement ready","Mon 8:05 AM"]]}
+];
+const cl=document.getElementById("cl"),cd=document.getElementById("cd");
+function render(sel){
+  cl.innerHTML="";
+  customers.forEach(c=>{
+    const d=document.createElement("div");
+    d.className="citem"+(c.id===sel?" sel":"");
+    d.innerHTML='<div class="n">'+c.n+'</div><div class="s"><span class="pill '+c.pill+'">'+c.s+'</span></div>';
+    d.onclick=()=>render(c.id);
+    cl.appendChild(d);
+  });
+  const c=customers.find(x=>x.id===sel)||customers[0];
+  cd.innerHTML='<h2 style="margin:0 0 4px">'+c.n+'</h2><div class="sub">'+c.s+'</div><h3 style="color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em">Timeline</h3><div class="tl">'+c.tl.map(e=>'<div class="e"><div>'+e[0]+'</div><div class="t">'+e[1]+'</div></div>').join("")+'</div>';
+}
+render(1);
+document.querySelectorAll(".nav button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    ["customer","demo","setup","connections","review","howto"].forEach(p=>{
+      document.getElementById("p-"+p).classList.toggle("hide",p!==b.dataset.p);
+    });
+  };
+});
+document.getElementById("dt").onclick=()=>{
+  const h=document.getElementById("dw").classList.toggle("hide");
+  document.getElementById("dt").textContent=h?"Show demo widgets":"Hide demo widgets";
+};
+</script>
+</body>
+</html>
